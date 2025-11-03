@@ -98,7 +98,7 @@ itemUl.addEventListener('click', e => {
 
 const modalWindow = basicLightbox.create(`
     <div class="modal">
-        <img src=${e.target.dataset.source} alt=${e.target.alt} class="img-modal">
+        <img src="${e.target.dataset.source}" alt="${e.target.alt}" class="img-modal">
     </div>
 `)
 modalWindow.show()
@@ -108,8 +108,9 @@ modalWindow.show()
 const modalElement = modalWindow.element();
 
     modalElement.addEventListener('click',(event)=>{
-        if (event.target === modalElement){
+        if (event.targettagName !== 'IMG'){
             modalWindow.close();
+            document.removeEventListener('keydown',onKey)
         }
     })
 function onKey(event){
@@ -121,88 +122,3 @@ function onKey(event){
 document.addEventListener('keydown', onKey);
 
 })
-// function showModal(){
-// modalWindow.show()
-// }
-// const modalWindow =document.querySelector('.modal')
-
-// const modalElement = modalWindow.element();
-//     modalElement.addEventListener('click',()=>{
-//         if (e.target === modalWindow){
-//             modalWindow.close();
-//         }
-//     })
-
-//     modalElement.addEventListener('keydown',function onKey(event){
-//     if (event.key === 'Escape'){
-//         modalWindow.close();
-//         document.removeEventListener('keydown',onKey)
-//     }
-// })
-
-
-
-
-
-// function onKey(event){
-//     if (event.key === 'Escape'){
-//         modalWindow.close();
-//         document.removeEventListener('keydown',onKey)
-//     }
-// }
-// document.addEventListener('keydown', onKey);
-
-
-
-
-
-
-
-
-
-
-// function onKey(event){
-//     if (event.key === 'Escape'){
-//         modalWindow.close();
-//         document.removeEventListener('keydown',onKey)
-//     }
-// }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// const itemUl = document.querySelector('.gallery');
-// function imageList(image){
-//         return `<li class="gallery-item">
-//         <a class="gallery-link" href=${original}>
-//         <img
-//         class="gallery-image"
-//         src=${preview}
-//         data-source="large-image.jpg"
-//         alt=${description}
-//         />
-//     </a>
-//     </li>
-// `
-// }
-// function imagesList(images){
-//     return images.map(imagesList).join('')
-// }
-// document.addEventListener('DOMContentLoaded',(e)={
-//     const markup = imagesList(imageList)
-// })
